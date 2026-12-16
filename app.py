@@ -50,6 +50,43 @@ UNIVERSE = {
          "BARN.SW","BUCN.SW","DAE.SW","GALE.SW","INRN.SW","SFSN.SW","SIGN.SW","VZUG.SW","ACX.MC","CIE.MC",
          "ENG.MC","GRF.MC","IDR.MC","MAP.MC","VIS.MC"],
 }
+# ── Firmennamen (bei neuen Tickern im Universum hier ergänzen) ──
+NAMES = {
+ "SMCI": "Super Micro Computer", "CELH": "Celsius Holdings", "ONTO": "Onto Innovation", "AXON": "Axon Enterprise", "FIX": "Comfort Systems USA",
+ "MEDP": "Medpace", "ANF": "Abercrombie & Fitch", "BOOT": "Boot Barn", "CVLT": "Commvault Systems", "SM": "SM Energy",
+ "MTDR": "Matador Resources", "AIT": "Applied Industrial Technologies", "ENSG": "Ensign Group", "HALO": "Halozyme Therapeutics", "CRDO": "Credo Technology",
+ "IBP": "Installed Building Products", "ALKS": "Alkermes", "KNSL": "Kinsale Capital", "LNTH": "Lantheus", "MOD": "Modine Manufacturing",
+ "SKY": "Champion Homes", "WIRE": "Encore Wire", "BMI": "Badger Meter", "ESE": "ESCO Technologies", "FELE": "Franklin Electric",
+ "GPI": "Group 1 Automotive", "CNX": "CNX Resources", "PTEN": "Patterson-UTI Energy", "RMBS": "Rambus", "SPSC": "SPS Commerce",
+ "QLYS": "Qualys", "TMDX": "TransMedics", "VRNS": "Varonis Systems", "AAON": "AAON", "BCC": "Boise Cascade",
+ "CALM": "Cal-Maine Foods", "CPRX": "Catalyst Pharmaceuticals", "CRVL": "CorVel", "DY": "Dycom Industries", "EXLS": "ExlService",
+ "GMS": "GMS", "HRI": "Herc Holdings", "ITGR": "Integer Holdings", "JBT": "JBT Marel", "KTB": "Kontoor Brands",
+ "LGND": "Ligand Pharmaceuticals", "MGY": "Magnolia Oil & Gas", "NSIT": "Insight Enterprises", "OSIS": "OSI Systems", "PI": "Impinj",
+ "RDNT": "RadNet", "STRL": "Sterling Infrastructure", "TGTX": "TG Therapeutics", "UFPI": "UFP Industries", "VCEL": "Vericel",
+ "WDFC": "WD-40 Company", "XPEL": "XPEL", "YOU": "Clear Secure", "ZWS": "Zurn Elkay Water Solutions",
+ "AIXA.DE": "Aixtron", "BC8.DE": "Bechtle", "COK.DE": "Cancom", "DRW3.DE": "Drägerwerk Vz.", "EVD.DE": "CTS Eventim",
+ "FNTN.DE": "freenet", "GBF.DE": "Bilfinger", "HAG.DE": "Hensoldt", "JUN3.DE": "Jungheinrich Vz.", "KBX.DE": "Knorr-Bremse",
+ "NDX1.DE": "Nordex", "NEM.DE": "Nemetschek", "PBB.DE": "Deutsche Pfandbriefbank", "PSM.DE": "ProSiebenSat.1 Media", "RAA.DE": "Rational",
+ "S92.DE": "SMA Solar Technology", "SFQ.DE": "SAF-Holland", "SGL.DE": "SGL Carbon", "TKA.DE": "thyssenkrupp", "TLX.DE": "Talanx",
+ "VBK.DE": "Verbio", "WAF.DE": "Siltronic", "SHA.DE": "Schaeffler", "LEG.DE": "LEG Immobilien", "HOT.DE": "Hochtief",
+ "G1A.DE": "GEA Group", "GXI.DE": "Gerresheimer", "DUE.DE": "Dürr", "BFSA.DE": "Befesa", "AG1.DE": "AUTO1 Group",
+ "AM.PA": "Dassault Aviation", "ALO.PA": "Alstom", "ELIS.PA": "Elis", "IPS.PA": "Ipsos", "LR.PA": "Legrand",
+ "NXI.PA": "Nexity", "OVH.PA": "OVHcloud", "RCO.PA": "Rémy Cointreau", "SOI.PA": "Soitec", "TRI.PA": "Trigano",
+ "VIRP.PA": "Virbac", "ADYEN.AS": "Adyen", "BESI.AS": "BE Semiconductor Industries", "IMCD.AS": "IMCD", "FLOW.AS": "Flow Traders",
+ "TKWY.AS": "Just Eat Takeaway.com", "CRBN.AS": "Corbion", "APAM.AS": "Aperam", "SBMO.AS": "SBM Offshore", "FUR.AS": "Fugro",
+ "ACKB.BR": "Ackermans & van Haaren", "BEKB.BR": "Bekaert", "UMI.BR": "Umicore", "KIN.BR": "Kinepolis", "MELE.BR": "Melexis",
+ "EVO.ST": "Evolution", "SINCH.ST": "Sinch", "BALD-B.ST": "Fastighets AB Balder", "INDT.ST": "Indutrade", "LIFCO-B.ST": "Lifco",
+ "NIBE-B.ST": "NIBE Industrier", "SAAB-B.ST": "Saab", "SWEC-B.ST": "Sweco",
+ "VOLCAR-B.ST": "Volvo Car", "BONAV-B.ST": "Bonava", "KOG.OL": "Kongsberg Gruppen", "NEL.OL": "Nel", "TOM.OL": "Tomra Systems",
+ "KIT.OL": "Kitron", "AKRBP.OL": "Aker BP", "NAS.OL": "Norwegian Air Shuttle", "DEMANT.CO": "Demant",
+ "NETC.CO": "Netcompany", "RBREW.CO": "Royal Unibrew", "SYDB.CO": "Sydbank", "TRYG.CO": "Tryg", "SIM.CO": "SimCorp",
+ "WDH.CO": "William Demant", "FSKRS.HE": "Fiskars", "KEMIRA.HE": "Kemira", "VALMT.HE": "Valmet", "UPM.HE": "UPM-Kymmene",
+ "AMP.MI": "Amplifon", "BC.MI": "Brunello Cucinelli", "BGN.MI": "Banca Generali", "DIA.MI": "DiaSorin", "ERG.MI": "ERG",
+ "IP.MI": "Interpump Group", "REC.MI": "Recordati", "SRG.MI": "Snam", "TIP.MI": "Tamburi Investment Partners", "CLN.SW": "Clariant",
+ "BARN.SW": "Barry Callebaut", "BUCN.SW": "Bucher Industries", "DAE.SW": "Dätwyler", "GALE.SW": "Galenica", "INRN.SW": "Interroll",
+ "SFSN.SW": "SFS Group", "SIGN.SW": "SIG Group", "VZUG.SW": "V-ZUG", "ACX.MC": "Acerinox", "CIE.MC": "CIE Automotive",
+ "ENG.MC": "Enagás", "GRF.MC": "Grifols", "IDR.MC": "Indra Sistemas", "MAP.MC": "Mapfre", "VIS.MC": "Viscofan",
+}
 BENCH = {"USA": "IWM", "Europa": "IEUS"}
 
 # ── Daten ─────────────────────────────────────────────────────────────────────
@@ -82,6 +119,20 @@ def load(tickers: tuple):
         time.sleep(2)
         out.update(fetch(missing))
     return out
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_name(t):
+    i = yf.Ticker(t).info
+    return i.get("shortName") or i["longName"]      # Fehler wird nicht zwischengespeichert
+
+def name_of(t):
+    """Name aus der Liste, bei eigenen Tickern von Yahoo; sonst bleibt das Kürzel stehen."""
+    if t in NAMES:
+        return NAMES[t]
+    try:
+        return fetch_name(t)
+    except Exception:
+        return t
 
 def rsi(s, n=14):
     d = s.diff()
@@ -251,6 +302,7 @@ for col, (k, on) in zip(cols, regime.items()):
     col.markdown(f'<div class="regime {"on" if on else "off"}">{name}: '
                  f'{"Aufwärtstrend – über MA200, Käufe erlaubt" if on else "unter MA200 – defensiv bleiben"}</div>', unsafe_allow_html=True)
 
+df = df.assign(Name=df.Ticker.map(name_of))
 f = df[(df.Liquidität >= min_liq * 1e6) & (df.Score >= min_score)]
 if setup_f:
     f = f[f.Setup.apply(lambda s: any(x in s for x in setup_f))]
@@ -269,7 +321,7 @@ st.write("")
 tab1, tab2, tab3, tab4 = st.tabs(["Ranking", "Chart & Positionsgröße", "Risiko-Rendite-Karte", "Rendite vs. Volatilität"])
 
 with tab1:
-    show = f[["Ticker", "Region", "Signal", "Score", "Setup", "Preis", "mom12_1", "mom3m", "RelStärke", "Vola", "RSI", "AbstandHoch", "Liquidität"]].copy()
+    show = f[["Ticker", "Name", "Region", "Signal", "Score", "Setup", "Preis", "mom12_1", "mom3m", "RelStärke", "Vola", "RSI", "AbstandHoch", "Liquidität"]].copy()
     for c_ in ["mom12_1", "mom3m", "RelStärke", "Vola", "AbstandHoch"]:
         show[c_] *= 100
     show["Liquidität"] /= 1e6
@@ -290,10 +342,12 @@ with tab2:
     if f.empty:
         st.info("Kein Treffer – lockere die Filter.")
     else:
-        sel = st.selectbox("Aktie", f.Ticker, format_func=lambda t: f"{t}  ·  Score {f.loc[f.Ticker == t, 'Score'].iloc[0]:.0f}")
+        name_by = dict(zip(f.Ticker, f.Name))
+        sel = st.selectbox("Aktie", f.Ticker, format_func=lambda t: f"{t}  ·  {name_by[t]}  ·  Score {f.loc[f.Ticker == t, 'Score'].iloc[0]:.0f}")
         r = f[f.Ticker == sel].iloc[0]
         cls = {"KAUFEN": "p-buy", "BEOBACHTEN": "p-watch", "MEIDEN": "p-avoid"}[r.Signal]
         st.markdown(f'<span class="pill {cls}">{r.Signal}</span> &nbsp; Setup: <b>{r.Setup}</b>', unsafe_allow_html=True)
+        st.subheader(f"{r['Name']} ({sel})")
         m = st.columns(5)
         m[0].metric("Kurs", f"{r.Preis:.2f}")
         m[1].metric("Stop-Loss", f"{r.Stop:.2f}", f"{(r.Stop / r.Preis - 1) * 100:.1f}%")
@@ -307,11 +361,11 @@ with tab3:
         st.info("Kein Treffer – lockere die Filter.")
     else:
         sc = go.Figure(go.Scatter(
-            x=f.Vola * 100, y=f.mom12_1 * 100, mode="markers+text", text=f.Ticker, textposition="top center",
+            x=f.Vola * 100, y=f.mom12_1 * 100, mode="markers+text", text=f.Ticker, customdata=f.Name, textposition="top center",
             marker=dict(size=np.clip(np.log10(f.Liquidität.clip(lower=1e5)) * 4 - 15, 7, 30), color=f.Score,
                         colorscale="Blues", cmin=20, cmax=100, showscale=True, colorbar=dict(title="Score"),
                         line=dict(width=1, color="#14213d")),
-            hovertemplate="%{text}<br>Vola %{x:.0f}%<br>Momentum %{y:+.0f}%<extra></extra>"))
+            hovertemplate="<b>%{customdata}</b> (%{text})<br>Vola %{x:.0f}%<br>Momentum %{y:+.0f}%<extra></extra>"))
         sc.add_hline(y=0, line=dict(color="#9aa6bd", dash="dot"))
         sc.update_layout(height=620, xaxis_title="Volatilität p.a. (%)", yaxis_title="Momentum 12-1 (%)",
                          paper_bgcolor="#f4f6fa", plot_bgcolor="#fff", font=dict(family="Manrope", color="#14213d"),
@@ -342,11 +396,12 @@ with tab4:
 
         fig = go.Figure()
         sc_map = f.set_index("Ticker").Score
-        fig.add_trace(go.Scatter(x=vol * 100, y=mu * 100, mode="markers+text", text=names, textposition="top center",
+        nm_map = f.set_index("Ticker").Name
+        fig.add_trace(go.Scatter(x=vol * 100, y=mu * 100, mode="markers+text", text=names, customdata=[nm_map[t] for t in names], textposition="top center",
             textfont=dict(size=10), name="Einzelaktien",
             marker=dict(size=9, color=[sc_map[t] for t in names], colorscale="Blues", cmin=20, cmax=100,
                         showscale=True, colorbar=dict(title="Score"), line=dict(width=1, color="#14213d")),
-            hovertemplate="%{text}<br>Vola %{x:.0f}%<br>Rendite %{y:+.0f}%<extra></extra>"))
+            hovertemplate="<b>%{customdata}</b> (%{text})<br>Vola %{x:.0f}%<br>Rendite %{y:+.0f}%<extra></extra>"))
         fig.add_trace(go.Scatter(x=fr.vol * 100, y=fr.ret * 100, mode="lines", name="Effizienter Rand",
                                  line=dict(color="#e08a00", width=3)))
         vs, rs = pv(ms)
@@ -366,7 +421,7 @@ with tab4:
         for col, w, nm in [(a, ms, "Max. Sharpe"), (b, mv, "Min. Varianz")]:
             v_, r_ = pv(w)
             col.markdown(f"**{nm}**: Rendite {r_:+.0f} %, Vola {v_:.0f} %, Sharpe {(r_ / 100 - rf) / (v_ / 100):.2f}")
-            wd = pd.DataFrame({"Aktie": names, "Gewicht": w * 100}).query("Gewicht > 0.5").sort_values("Gewicht", ascending=False)
+            wd = pd.DataFrame({"Aktie": names, "Name": [nm_map[t] for t in names], "Gewicht": w * 100}).query("Gewicht > 0.5").sort_values("Gewicht", ascending=False)
             col.dataframe(wd, hide_index=True, use_container_width=True,
                           column_config={"Gewicht": st.column_config.ProgressColumn("Gewicht", min_value=0, max_value=max_w * 100, format="%.1f%%")})
         st.caption("Die Optimierung nutzt die Vergangenheit als Erwartung und ist damit stark an die Daten angepasst (Overfitting). "
