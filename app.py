@@ -1,3 +1,5 @@
+import time
+
 import streamlit as st
 import yfinance as yf
 import pandas as pd
@@ -51,17 +53,34 @@ UNIVERSE = {
 BENCH = {"USA": "IWM", "Europa": "IEUS"}
 
 # ── Daten ─────────────────────────────────────────────────────────────────────
+class KeineDaten(Exception):
+    """Wird geworfen statt zurückgegeben, damit Streamlit den Fehlschlag nicht zwischenspeichert."""
+
+def fetch(tickers, size=40):
+    """Lädt in kleinen Paketen, damit Yahoo seltener drosselt. Zeilen ohne Schlusskurs fallen weg."""
+    out = {}
+    for i in range(0, len(tickers), size):
+        raw = yf.download(tickers[i:i + size], period="2y", group_by="ticker",
+                          auto_adjust=True, threads=4, progress=False)
+        if raw is None or not isinstance(raw.columns, pd.MultiIndex):
+            continue
+        lvl = raw.columns.get_level_values(0).unique()
+        for t in tickers[i:i + size]:
+            if t in lvl:
+                d = raw[t].dropna(subset=["Close"])
+                if len(d) >= 210:
+                    out[t] = d
+    return out
+
 @st.cache_data(ttl=3600, show_spinner=False)
 def load(tickers: tuple):
-    raw = yf.download(list(tickers), period="2y", group_by="ticker",
-                      auto_adjust=True, threads=True, progress=False)
-    out = {}
-    lvl = raw.columns.get_level_values(0).unique() if isinstance(raw.columns, pd.MultiIndex) else []
-    for t in tickers:
-        if t in lvl:
-            d = raw[t].dropna(subset=["Close"])
-            if len(d) >= 210:
-                out[t] = d
+    out = fetch(list(tickers))
+    if not out:
+        raise KeineDaten
+    missing = [t for t in tickers if t not in out]
+    if missing:                       # ein zweiter Versuch für Ausfälle
+        time.sleep(2)
+        out.update(fetch(missing))
     return out
 
 def rsi(s, n=14):
@@ -123,9 +142,8 @@ def score_all(df):
 def run_scan(regions: tuple, extra: tuple):
     tick = {t: reg for reg in regions for t in UNIVERSE[reg]}
     tick.update({t: "Eigene" for t in extra})
-    bench = {k: yf.download(v, period="1y", auto_adjust=True, progress=False) for k, v in BENCH.items()}
-    bclose = {k: (b.Close.squeeze() if not b.empty else None) for k, b in bench.items()}
-    data = load(tuple(list(tick) + list(BENCH.values())))
+    data = load(tuple(dict.fromkeys(list(tick) + list(BENCH.values()))))
+    bclose = {k: data[v].Close if v in data else None for k, v in BENCH.items()}
     rows, hist = [], {}
     for t, reg in tick.items():
         if t not in data:
@@ -135,7 +153,7 @@ def run_scan(regions: tuple, extra: tuple):
         rows.append(metrics(t, data[t], reg, ret(b, 126) if b is not None and len(b) > 130 else 0))
         hist[t] = data[t]
     if not rows:
-        return None, {}, {}, list(tick)
+        raise KeineDaten
     regime = {}
     for k, b in bclose.items():
         if b is not None and len(b) > 200:
@@ -215,10 +233,17 @@ if not regions and not extra:
     st.stop()
 
 with st.spinner("Lade Marktdaten und berechne Scores …"):
-    df, hist, regime, failed = run_scan(tuple(regions), extra)
-if df is None:
-    st.error("Es konnten keine Daten geladen werden. Prüfe die Verbindung und die Ticker.")
-    st.stop()
+    try:
+        df, hist, regime, failed = run_scan(tuple(regions), extra)
+    except KeineDaten:
+        st.error("Yahoo Finance liefert gerade keine Daten (oft eine vorübergehende Sperre). "
+                 "Warte ein paar Minuten und lade die Seite neu. Bei eigenen Tickern: Schreibweise prüfen.")
+        st.stop()
+
+no_bench = [BENCH[k] for k in BENCH if k not in regime]
+if no_bench:
+    st.warning(f"Keine Indexdaten für {', '.join(no_bench)}: Marktampel fehlt, und „vs. Index“ zeigt dort die "
+               "absolute 6-Monats-Rendite. Scores sind eingeschränkt vergleichbar. Später „Daten neu laden“ klicken.")
 
 cols = st.columns(len(regime) or 1)
 for col, (k, on) in zip(cols, regime.items()):
